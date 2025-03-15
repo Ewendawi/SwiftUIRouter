@@ -1,27 +1,28 @@
 import SwiftUI
 
 /// A protocol that defines a type as a navigable destination factory.
-/// It is responsible for validating a route and building the corresponding view.
+///
+/// Conforming types are responsible for validating a route and building the corresponding
+/// SwiftUI `View`.
 public protocol Routable {
     
+    static var RoutableKey: String { get }
+    
+    static func buildRoute(params: [String: String]) -> any ViewRoute
+
     /// Validates a route before attempting to build the view.
-    ///
     /// - Parameter route: The destination `Route` to validate.
     /// - Returns: A `ValidationResult` indicating success, failure, or redirection.
-    static func validate(route: any Route) -> ValidationResult
-    
-    /// Builds the SwiftUI View for the given route.
-    ///
-    /// - Parameter route: The `Route` containing any necessary parameters.
-    /// - Returns: A type-erased `AnyView` representing the destination screen.
-    static func build(route: any Route) -> AnyView
+    static func validate(route: some ViewRoute) -> ValidationResult
 }
 
-// MARK: - Default Implementation
+// Default implementation
 public extension Routable {
-    /// By default, all routes are considered valid.
-    static func validate(route: any Route) -> ValidationResult {
-        return .valid
+    static var RoutableKey: String {
+        return String(describing: Self.self)
     }
     
+    static func validate(route: some ViewRoute) -> ValidationResult {
+        return .valid
+    }
 }

@@ -6,7 +6,7 @@ public enum ValidationResult {
     case valid
     
     /// The route is invalid, but navigation should be redirected to a new route.
-    case redirect(to: any Route)
+    case redirect(to: ViewRoute)
     
     /// The route is invalid, and navigation should be halted with an error.
     case invalid(message: String)

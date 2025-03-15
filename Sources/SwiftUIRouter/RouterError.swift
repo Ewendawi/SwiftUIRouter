@@ -2,8 +2,6 @@ import Foundation
 
 /// Errors that can be thrown by the Router during navigation.
 public enum RouterError: Error, LocalizedError {
-    /// A `Routable` factory was not registered for the given route key.
-    case routeNotRegistered(key: AnyHashable)
     
     /// The `Routable` factory's validation logic failed.
     case validationFailed(message: String)
@@ -17,8 +15,6 @@ public enum RouterError: Error, LocalizedError {
     
     public var errorDescription: String? {
         switch self {
-        case .routeNotRegistered(let key):
-            return "No view factory was registered for the route key '\(key)'."
         case .validationFailed(let message):
             return message
         case .maxRedirectsExceeded:
